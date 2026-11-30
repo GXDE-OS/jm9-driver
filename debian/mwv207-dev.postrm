@@ -1,0 +1,86 @@
+#!/bin/bash
+
+CPU=`LANG=en uname -m`
+OS=`cat /etc/os-release | sed -n '/^ID=/p' | sed -e 's/"//g' -e 's/ID=//g' | tr A-Z a-z`
+
+function clean_bashrc() {
+	MNL=`sed -n '/# MWV207 BEGIN/,/# MWV207 END/p' /etc/bash.bashrc | wc -l`
+	if [ "${MNL}" == "5" ]; then
+		sed -i '/# MWV207 BEGIN/,/# MWV207 END/d' /etc/bash.bashrc
+	fi
+
+	MNL=`sed -n '/# MWV207 BEGIN/,/# MWV207 END/p' /etc/sudoers | wc -l`
+	if [ "${MNL}" -le "4" ]; then
+		sed -i '/# MWV207 BEGIN/,/# MWV207 END/d' /etc/sudoers
+	fi
+}
+
+function update_ld_conf() {
+	MWV207LDCONFS=`grep mwv207 /etc/ld.so.conf.d/* | awk -F: '{ print $1 }' | sort | uniq 2>/dev/null`
+	for MWV207LDCONF in ${MWV207LDCONFS}
+	do
+		sed -i '/mwv207/d' ${MWV207LDCONF}
+		NROWS=`wc -l ${MWV207LDCONF} | awk '{ print $1 }'`
+		if [ "${NROWS}" == "0" ]; then
+			rm -rf ${MWV207LDCONF}
+		fi
+	done
+	if [ ! -z "${MWV207LDCONFS}" ]; then
+		ldconfig
+	fi
+}
+
+function update_kwinrc_config() {
+	if [ "${OS}" == "kylin" ]; then
+		RCS=`find /home/ -mindepth 3 -maxdepth 3 -type f -name ukui-kwinrc`
+	elif [ "${OS}" == "uos" ]; then
+		RCS=`find /home/ -mindepth 3 -maxdepth 3 -type f -name kwinrc`
+	fi
+
+	for RC in ${RCS}
+	do
+		if [ -e ${RC} -a ! -z ${RC} ]; then
+			sed -i -e 's/\(Backend\)=.*/\1=OpenGL/g' -e 's/\(OpenGLIsUnsafe\)=.*$/\1=false/g' ${RC}
+		fi
+	done
+}
+
+function delete_user_shader_cache() {
+	USERHOME=/home/$1
+	if [ -z "$1" ]; then
+		return
+	fi
+	if [ ! -d "${USERHOME}" ]; then
+		return
+	fi
+	if [ -d ${USERHOME}/.config/ ]; then
+		find ${USERHOME}/.config/ -type d -name GPUCache 2>/dev/null | xargs -n 1 -I '!' rm -rf '!'
+		find ${USERHOME}/.config/ -type d -name Cache 2>/dev/null | xargs -n 1 -I '!' rm -rf '!'
+		find ${USERHOME}/.config/ -type d -name 'Code Cache' 2>/dev/null | xargs -n 2 -I '!' rm -rf "!"
+	fi
+	if [ -d ${USERHOME}/.cache/ ]; then
+		find ${USERHOME}/.cache/ -type d -name GPUCache 2>/dev/null | xargs -n 1 -I '!' rm -rf '!'
+		find ${USERHOME}/.cache/ -type d -name Cache 2>/dev/null | xargs -n 1 -I '!' rm -rf '!'
+		find ${USERHOME}/.cache/ -type d -name 'Code Cache' 2>/dev/null | xargs -n 2 -I '!' rm -rf "!"
+	fi
+}
+
+function delete_user_shader_caches() {
+	USERS=`ls /home/`
+	for USER in ${USERS}
+	do
+		delete_user_shader_cache ${USER}
+	done
+}
+
+
+function update() {
+	clean_bashrc
+	update_ld_conf
+	update_kwinrc_config
+	delete_user_shader_caches
+}
+
+update
+
+exit 0

@@ -1,0 +1,34 @@
+#!/usr/bin/make -f
+
+# dpkg-buildpackage -a<arch> 会设置 DEB_HOST_ARCH；直接 make 时回退到当前主机架构。
+DEB_HOST_ARCH ?= $(shell dpkg-architecture -qDEB_HOST_ARCH)
+
+PKG := mwv207-dev
+# 预构建文件按架构放在 <arch>/ 下，只安装 etc/opt/usr。
+# <arch>/DEBIAN/ 仅供参考；真正的 DEBIAN/ 由 dpkg-buildpackage 生成。
+SRC_DIR := $(DEB_HOST_ARCH)
+
+%:
+	dh $@
+
+# 仓库中只有厂商预构建好的文件，没有需要配置或编译的源码。
+override_dh_auto_configure:
+override_dh_auto_build:
+override_dh_auto_test:
+
+# 按目标架构把预构建文件装入包构建目录。
+override_dh_auto_install:
+	@if [ ! -d "$(SRC_DIR)" ]; then \
+		echo "E: 找不到架构 $(DEB_HOST_ARCH) 的预构建目录 $(SRC_DIR)" >&2; \
+		echo "   可用架构: amd64 arm64" >&2; \
+		exit 1; \
+	fi
+	mkdir -p debian/$(PKG)
+	cp -a $(SRC_DIR)/etc $(SRC_DIR)/opt $(SRC_DIR)/usr debian/$(PKG)/
+	# 文档元数据由 debian/changelog、debian/copyright 生成，移除参考包里的副本。
+	rm -rf debian/$(PKG)/usr/share/doc/$(PKG)
+
+# 驱动二进制已预编译，保持原样，不做 strip / shlibs 扫描。
+override_dh_strip:
+override_dh_shlibdeps:
+override_dh_makeshlibs:

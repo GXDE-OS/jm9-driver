@@ -1,0 +1,117 @@
+#!/bin/bash
+DKMS_NAME=mwv207
+DKMS_VERSION=1.8.2-0kylin1
+
+CPU=`LANG=en uname -m`
+OS=`cat /etc/os-release | sed -n '/^ID=/p' | sed -e 's/"//g' -e 's/ID=//g'`
+LIBDIR=/usr/lib/`gcc -print-multiarch`
+MULTIARCH=`gcc -print-multiarch`
+
+function update_switch_gl() {
+	SWITCHGL=`which switch-gl`
+	if [ "${SWITCHGL}" != "" ]; then
+		cp /opt/mwv207/usr/sbin/switch-gl.sh ${SWITCHGL}
+	elif [ ! -e /dev/cur_gl ]; then
+		if [ -e /usr/share/X11/xorg.conf.d/10-mwv206.conf ]; then
+			rm -rf /usr/share/X11/xorg.conf.d/10-mwv206.conf
+		fi
+
+		echo "${LIBDIR}/mwv207" > /etc/ld.so.conf.d/${MULTIARCH}-gl.conf
+		ldconfig
+		rm -rf ${LIBDIR}/libGL.so ${LIBDIR}/libGL.so.1
+		ln -s ${LIBDIR}/mwv207/libGL.so ${LIBDIR}/libGL.so
+		ln -s ${LIBDIR}/mwv207/libGL.so.1 ${LIBDIR}/libGL.so.1
+	fi
+}
+
+function update_bashrc() {
+	if [ -e /etc/bash.bashrc ]; then
+cat >> /etc/bash.bashrc << EOF
+
+# MWV207 BEGIN
+if [ -e /etc/profile.d/mwv207_glvnd.sh ]; then
+	source /etc/profile.d/mwv207_glvnd.sh
+fi
+# MWV207 END
+
+EOF
+	fi
+
+	if [ -e /etc/sudoers ]; then
+cat >> /etc/sudoers << EOF
+
+# MWV207 BEGIN
+Defaults env_keep += __GLX_VENDOR_LIBRARY_NAME
+# MWV207 END
+
+EOF
+	fi
+}
+
+function update_pciids() {
+	if [ -e /usr/share/misc/pci.ids ]; then
+		HAS_JM910=`cat /usr/share/misc/pci.ids | sed -n '/^0731/,/JH910-M/p' | grep 'JH910-M'`
+		if [ -z "${HAS_JM910}" ]; then
+			RES1=`timeout 10 update-pciids > /dev/null 2>&1; echo $?`
+			if [ "${RES1}" != "0" ]; then
+				cp /opt/mwv207/usr/share/misc/pci.ids /usr/share/misc/pci.ids
+			fi
+		else
+			DIFF=`diff /opt/mwv207/usr/share/misc/pci.ids /usr/share/misc/pci.ids|grep 0731`
+			if [ "${DIFF}" ]; then
+				cp /opt/mwv207/usr/share/misc/pci.ids /usr/share/misc/pci.ids
+			fi
+		fi
+	fi
+}
+
+function update_kwinrc() {
+	/opt/mwv207/usr/sbin/set-kwin-composite.sh XRender
+}
+
+function enable-switch-gl() {
+	if [ "$CPU" == "loongarch64" ]; then
+		/opt/mwv207/usr/sbin/enable-switch-gl.sh
+	fi
+}
+
+function update_dkms() {
+	dkms add -m $DKMS_NAME -v $DKMS_VERSION
+	dkms build -m $DKMS_NAME -v $DKMS_VERSION
+	dkms install -m $DKMS_NAME -v $DKMS_VERSION
+        # initramfs 重建改由 dpkg 触发器处理，见 debian/mwv207-dev.triggers
+}
+
+
+#Disable KWin effects
+update_kwin_quirk_list(){
+	if [ -e /etc/xdg/kwin-quirk.list ]; then
+        has_92=`cat /etc/xdg/kwin-quirk.list | grep "0731:9"`
+		if [ -z "${has_92}" ]; then
+            sed -i '3i\0731:9*:Plugins-disable:Description=JINGJIA MICRO JM9200 Graphics Card='  /etc/xdg/kwin-quirk.list
+        fi
+            USERS=`ls /home/`
+            for USER in ${USERS}
+            do
+               if [ -e /home/${USER}/.config/ukui-kwinrc ];then
+                   rm /home/${USER}/.config/ukui-kwinrc
+               fi
+            done
+   fi
+}
+
+function update() {
+	update_bashrc
+	# update_pciids
+	update_kwinrc
+	# enable-switch-gl
+	update_dkms
+	update_kwin_quirk_list
+}
+
+
+if [ "$1" = "configure" ] || [ "$1" = "abort-upgrade" ]; then
+	update
+fi
+
+exit 0

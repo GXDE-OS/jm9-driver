@@ -1,0 +1,684 @@
+glj207 (1.8.2-0kylin1) stable; urgency=medium
+
+  * 修复UOS系统桌面动态屏保加载失败问题
+
+ -- jingjia <jingjia@jingjia-GW-001M1A-FTF>  Tue, 8 Sep 2026 13:59:47 +0800
+
+glj207 (1.8.0-beta3) stable; urgency=medium
+
+  * 修复UOS系统GLVND dispatch表排列顺序导致的窗管异常问题
+  * 修复UOS系统lightdm重启后display号递增问题
+  * 修复中望CAD2026挖掘机模型渲染异常问题
+  * 修复窗口卡顿问题
+  * 修复字体选择器图层穿透显示问题
+  * 修复libva-utils h264encode/hevcencode 编码后花屏问题
+  * 修复4K缩放光标到275%花屏问题
+  * 修复内核v6.6 WARN_ON打印问题
+  * 修复com.jingjia驱动卸载残留问题
+  * 修复东方财富应用字体显示异常问题
+
+ -- jingjia <jingjia@jingjia-GW-001M1A-FTF>  Wed, 2 Sep 2026 16:55:34 +0800
+
+glj207 (1.8.0-beta2) stable; urgency=medium
+
+  * 修复UOS系统双源融混导致的字体异常问题
+  * 修复HEV解码失败问题
+  * 适配10bit P010渲染
+  * 适配UOSV25 CDI容器
+  * 修复卸载驱动包后重启仍加载内核ko问题
+  * 修复同时连接edp/HDMI，设置仅HDMI界面长时间卡住问题
+  * 修复英大师GPU测试渲染异常问题
+  * 修复新版本整机IDLE功耗增高同时3D性能下降问题
+  * 修复FFmpeg6.1 H264编码出错问题
+  * 修复UOSV25最新版本pipewire无法选择显卡音频输出问题
+  * 修复gis倾斜摄影场景数据显示错误问题
+  * 优化纹理采样校验性能
+  * 修复龙芯系统icblock无法正常启动问题
+
+ -- jingjia <jingjia@jingjia-GW-001M1A-FTF>  Fri, 14 Aug 2026 15:41:46 +0800
+
+glj207 (1.8.0-beta1) stable; urgency=medium
+
+  * 修复内核显存对象重复释放问题
+  * 优化2D/3D部分API的性能
+  * 修复短生命周期进程退出导致的显存泄露问题
+  * 适配内核v6.6
+  * 优化IDLE场景整机功耗
+  * 修复连接VGA线切分辨率场景屏幕闪白色块问题
+  * 新增驱动打包合一功能
+  * 驱动包新增flashtools工具
+  * 解决QQ、WeChat、同方顺爱财、讯飞星火系列应用字体显示异常问题
+  * 修复切换特殊分辨率鼠标不动问题
+  * 修复UOSV25系统HDMI音频异常问题
+  * 修复UOSV25系统旋转屏幕场景桌面注销问题
+  * 重构GPU占用率算法
+  * 修复帧存耗尽导致的某些场景应用崩溃问题
+  * 修复内核KMS驱动访存越界问题
+  * 修复中望CAD打开崩溃问题
+  * 修复UOSV25系统GTK4和EGL兼容性问题
+
+ -- jingjia <jingjia@jingjia-GW-001M1A-FTF>  Wed, 22 Jul 2026 15:29:36 +0800
+
+glj207 (1.7.1) stable; urgency=medium
+
+  * 解决kunlunos OOM
+  * 解决4K60 音频问题
+  * 修复dma allocator分配内存泄露
+  * 8G显卡页表建立失败问题
+  * 完善debug信息
+
+ -- jingjia <jingjia@jingjia-GW-001M1A-FTF>  Tue, 03 Feb 2026 08:37:19 +0800
+
+glj207 (1.7.0) stable; urgency=medium
+
+  * 解决UOS QQ字体问题
+  * 发布正式版本
+
+ -- jingjia <jingjia@jingjia-GW-001M1A-FTF>  Thu, 30 Oct 2025 16:53:54 +0800
+
+glj207 (1.7.0-beta4) stable; urgency=medium
+
+  * 解决QQ视频通话闪退的问题
+  * 解决从仅显示HDMI切换成仅显示vga时视频播放卡住问题
+  * 解决linuxqq字体问题
+
+ -- jingjia <jingjia@jingjia-GW-001M1A-FTF>  Thu, 15 Oct 2025 19:23:09 +0800
+
+glj207 (1.7.0-beta3) stable; urgency=medium
+
+  * 解决某些图形应用fork的子进程运行崩溃的问题
+
+ -- jingjia <jingjia@jingjia-GW-001M1A-FTF>  Thu, 4 Sep 2025 19:23:09 +0800
+
+glj207 (1.7.0-beta2) stable; urgency=medium
+
+  * 修复超图应用卡死与效果不对问题
+  * 优化pci.ids文件更新策略
+  * 修复服务器系统中卡死问题
+  * 修复龙芯cpu下麒麟影音的卡死问题
+  * 修复中望CAD效果不正确的问题
+ 
+ -- jingjia <jingjia@jingjia-GW-001M1A-FTF>  Fri, 8 Aug 2025 17:48:59 +0800
+
+glj207 (1.7.0-beta1) stable; urgency=medium
+
+  * 修复HDMI音频插拔问题
+  * 优化gpuinfo显示
+  * 修复HDMI闪线条
+  * 修复CTS问题
+  * 修复QQ视频问题
+ 
+ -- jingjia <jingjia@jingjia-GW-001M1A-FTF>  Wed, 28 May 2025 20:48:59 +0800
+
+glj207 (1.6.1) stable; urgency=medium
+
+  * 修复自动注销和桌面卡死
+  * 修复2D偶发出现等idle超时问题
+  * 修复获取配置文件信息异常问题
+  * 修复并发注销资源异常问题
+
+ -- jingjia <jingjia@jingjia-GW-001M1A-FTF>  Tue, 12 Nov 2024 11:00:09 +0800
+
+glj207 (1.5.6) stable; urgency=medium
+
+  * 修复腾讯会议闪退问题
+
+ -- jingjia <jingjia@jingjia-CE520F>  Tue, 21 Nov 2023 18:00:20 +0800
+
+glj207 (1.5.5) stable; urgency=medium
+
+  * 修复内存泄漏问题
+
+ -- jingjia <jingjia@jingjia-CE520F>  Tue, 21 Nov 2023 18:00:20 +0800
+
+glj207 (1.5.2) stable; urgency=medium
+
+  * 新增适配8GB显卡
+  * 新增虚拟化功能
+  * 优化HDMI 信号质量
+  * 修复OGRE应用问题
+  * 优化DMA性能
+  * 优化openCL性能
+  * 修复云盒子缩放异常问题
+  * 修复GL相关的应用问题
+  * 修复纹理问题
+  * 适配eletron应用硬件加速
+  * 优化虚拟化调频策略
+  * 调整虚拟化CPU编码策略
+  * 修复WebGIS问题
+  * 修复kylin-camera画面撕裂问题
+  * 修复3D问题
+
+ -- jingjia <jingjia@jingjia-CE520F>  Tue, 21 Nov 2023 18:00:20 +0800
+
+glj207 (1.5.0) stable; urgency=medium
+
+  * 修复多个苍穹、空天院、横歌、等GIS问题
+  * 修复图元问题
+  * 修复渲染问题
+  * 修复虚线问题
+  * 修复花屏问题
+  * 修复DMA问题
+  * 修复影音问题
+  * 修复段错误问题
+  * 修复纹理问题
+  * 修复piglit问题
+  * 修复Vulkan问题
+  * 修复EDP问题
+  * 修复HDMI问题
+  * 修复黑屏问题
+  * 修复编译器问题
+  * 修复微信截图问题
+  * 支持中科方德+ARM
+  * 支持Ubuntu 20.04+x86
+  * 支持KOS+SW831
+  * 支持USB签字屏
+  * 支持Wayland
+  * 支持希沃应用
+  * 优化调色板功能
+  * 优化线程锁
+  * 优化功耗管理
+
+ -- jingjia <jingjia@jingjia-CE520F>  Thu, 31 Aug 2023 15:30:50 +0800
+glj207 (1.4.7) stable; urgency=medium
+
+  * 修复s4花屏问题
+
+ -- jingjia <jingjia@jingjia-CE520F>  Fri, 1 Sep 2023 10:30:20 +0800
+
+glj207 (1.4.6) stable; urgency=medium
+
+  * 优化edp输出口时序
+
+ -- jingjia <jingjia@jingjia-CE520F>  Mon, 7 Aug 2023 17:30:20 +0800
+
+glj207 (1.4.5) stable; urgency=medium
+
+  * 整理代码格式
+
+ -- jingjia <jingjia@jingjia-CE520F>  Thu, 3 Aug 2023 15:40:30 +0800
+
+glj207 (1.4.4) stable; urgency=medium
+
+  * 解决双显卡开机问题
+  * 整理代码格式
+
+ -- jingjia <jingjia@jingjia-CE520F>  Wed, 26 Jul 2023 14:20:50 +0800
+
+glj207 (1.4.3) stable; urgency=medium
+
+  * 优化3D毛线团DEMO性能
+
+ -- jingjia <jingjia@jingjia-CE520F>  Wed, 5 Jul 2023 17:41:30 +0800
+
+glj207 (1.4.2) stable; urgency=medium
+
+  * 修复eDP问题
+  * 修复苍穹GIS问题
+  * 修复NFS挂载编译问题
+  * 修复迈动互联等应用问题
+  * 修复mpv黑屏问题
+  * 修复微信截图问题
+  * 修复浏览器视频播放问题
+  * 修复pwm的问题
+  * 修复笔电缩放出现白屏问题
+
+ -- jingjia <jingjia@jingjia-CE520F>  Wed, 31 May 2023 17:02:30 +0800
+
+glj207 (1.4.1) stable; urgency=medium
+
+  * 修复HDMI问题
+  * 支持部分新海光X86平台
+
+ -- jingjia <jingjia@jingjia-CE520F>  Fri, 12 May 2023 11:25:30 +0800
+
+glj207 (1.4.0-beta4) stable; urgency=medium
+
+  * 修复EDP问题
+  * 修复DVFS问题
+  * 支持DMABUF vmap/vunmap
+
+ -- jingjia <jingjia@jingjia-CE520F>  Mon, 24 Apr 2023 16:24:20 +0800
+
+glj207 (1.4.0-beta2) stable; urgency=medium
+
+  * 修复vulkan问题
+  * 修复GAMMA问题
+  * 修复线段绘制问题
+  * 修改浏览器问题
+  * 修复色温问题
+  * 支持sharePixmap功能
+  * 优化HDMI音频
+  * 优化cache性能
+
+ -- jingjia <jingjia@jingjia-CE520F>  Sat, 1 Apr 2023 17:30:20 +0800
+ 
+glj207 (1.4.0-beta1) stable; urgency=medium
+
+  * 修复4k坐标问题
+  * 修复纹理坐标问题
+  * 修复纹理问题
+  * 修复MMU问题
+  * 修复越界问题
+  * 修复材质问题
+  * 优化龙芯平台空天院GIS性能
+  * 优化编译器
+
+ -- jingjia <jingjia@jingjia-CE520F>  Wed, 15 Mar 2023 20:49:20 +0800
+ 
+glj207 (1.3.3) stable; urgency=medium
+
+  * 修复gbm问题
+
+ -- jingjia <jingjia@jingjia-CE520F>  Fri, 24 Feb 2023 12:07:20 +0800
+
+glj207 (1.3.2) stable; urgency=medium
+
+  * 修复unitext207问题
+  * 修复纹理问题
+  * 修复webgl问题
+  * 适配HW M900
+  * 适配sw831+kylin
+  * 优化EDP PHY
+  * 优化EGL
+  * 优化显存管理
+
+ -- jingjia <jingjia@jingjia-CE520F>  Wed, 22 Feb 2023 19:16:20 +0800
+ 
+glj207 (1.3.1) stable; urgency=medium
+
+  * 修复LS3A4000+UOS问题
+  * 修复编译器问题
+  * 修复S4问题
+  * 修复窗口黑屏问题
+  * 优化COMPOSITE
+  * 修复WebGL问题
+  * 支持eglExportDMABUFImage系列接口
+  * 修复Profiler问题
+  * 修复S3问题
+  * 修复抗锯齿问题
+  * 修复编译器问题
+  * 修复QT Demo异常问题
+  * 修复plymouth闪屏问题
+  * 修复ZW3D异常问题
+
+ -- jingjia <jingjia@jingjia-CE520F>  Mon, 13 Feb 2023 09:24:30 +0700
+
+glj207 (1.3.0) stable; urgency=medium
+
+  * 修复分辨率设置问题
+  * 优化显存管理
+
+ -- jingjia <jingjia@jingjia-CE520F>  Fri, 30 Dec 2022 15:57:30 +0800
+ 
+glj207 (1.3.0-rc2) stable; urgency=medium
+
+  * 修复EDP问题
+  * 修复图元问题
+  * 修复光标问题
+  * 修复DP问题
+
+ -- jingjia <jingjia@jingjia-CE520F>  Wed, 28 Dec 2022 09:39:10 +0800
+
+glj207 (1.3.0-beta6) stable; urgency=medium
+
+  * 修复编译问题
+
+ -- jingjia <jingjia@jingjia-CE520F>  Fri, 16 Dec 2022 17:17:50 +0800
+
+glj207 (1.3.0-beta5) stable; urgency=medium
+
+  * 修复ES版本问题
+  * 修复WebGL段错误问题
+  * 修复GIS文字显示问题
+  * 修复GIS三角块问题
+  * 修复HDMI音频问题
+  * 解决小分辨问题
+  * 支持HDMI接口输入
+  * 优化显存管理
+
+ -- jingjia <jingjia@jingjia-CE520F>  Thu, 8 Dec 2022 21:12:20 +0800
+
+glj207 (1.3.0-beta4) stable; urgency=medium
+
+  * 适配星光麒麟
+  * 优化编译器
+
+ -- jingjia <jingjia@jingjia-CE520F>  Fri, 25 Nov 2022 14:52:50 +0800
+
+glj207 (1.3.0-beta2) stable; urgency=medium
+
+  * 修复PBO问题
+  * 修复pageflip问题
+  * 修复恒歌GIS异常问题
+  * 修复偏屏问题
+  * 支持VGA负载检测
+  * 支持5.15内核
+  * 支持swap buf fd
+  * 支持DVFS
+  * 适配LS3A5000+UOS问题
+  * 优化gpuinfo
+  * 优化Qt demo性能
+  * 优化虚线算法
+
+ -- jingjia <jingjia@jingjia-CE520F>  Wed, 23 Nov 2022 16:30:10 +0800
+ 
+glj207 (1.3.0-beta1) stable; urgency=medium
+
+  * 修复编译器问题
+  * 修复EDP问题
+  * 修复WebGL问题
+  * 优化显存管理
+  * 优化内置函数
+  * 优化gpuinfo
+
+ -- jingjia <jingjia@jingjia-CE520F>  Tue, 15 Nov 2022 8:27:00 +0800
+ 
+glj207 (1.2.2) stable; urgency=medium
+
+  * 解决龙芯平台CTS报错
+  * 修复GL CTS的问题
+  * 修复web GIS的编译问题
+  * 修复output detect行为
+  * 修复edp BUG
+  * 添加glvnd对于glx的扩展
+  * RGBA16F支持MSAA
+  * 解决窗口缩放导致的显示错误
+  * 修复compute shader的bindteximage错误退出问题
+  * 合并0730的patch
+  * 优化固定管线对纹理的处理
+  * 优化EGL 走双核模式以及部分代码
+  * 优化_UpdateTextureDesc函数
+  * 清除dev重复获取
+  * VGA的RGB通道使能
+
+ -- jingjia <jingjia@jingjia-CE520F>  Fri, 30 Sep 2022 11:26:20 +0800
+
+glj207 (1.2.0-beta1) stable; urgency=medium
+
+  * 修复纹理异常问题
+  * 修复pageflip异常问题
+  * 修改CTS异常问题
+  * 修改glamor异常问题
+  * 修复web应用缩放异常问题
+  * 修复gem_create对齐问题
+  * 优化帧显分配策略
+  * 优化GPU性能
+  * 新增仅计算驱动包
+
+ -- jingjia <jingjia@jingjia-CE520F>  Sat, 17 Sep 2022 13:53:43 +0800
+
+glj207 (1.1.3) stable; urgency=medium
+
+  * 修复4K@60Hz显示问题
+  * 修复vblank_mode默认设置
+  * 调整2D的DVFS策略
+  * 修复曲面细分unittest问题
+  * 修复glmark2问题
+  * 修改多用户问题
+  * 修复控制面板闪退问题
+  * 修复HDMI音频问题
+  * 默认设置kwin后续为XRender
+
+ -- shanjinkui <shanjinkui1308@jjgpu.com>  Fri, 17 Jun 2022 11:04:15 +0800
+
+glj207 (1.1.2) stable; urgency=medium
+
+  * 支持4K@60Hz显示
+  * 修复HDMI音频问题
+  * 修复清屏问题
+  * 修复UOS帮助手册显示问题
+  * 修复同步上屏花屏问题
+  * 修复GIS图元类型问题
+  * 修复Kwin+OpenGL的终端闪退问题
+  * 默认开启vblank_mode=1
+  * 修复纹理矩阵问题
+  * 修复显示坐标偏移问题
+  * 修复GRB FLOAT纹理问题
+  * 修复中望3D编辑已加载模型闪退问题
+
+ -- shanjinkui <shanjinkui1308@jjgpu.com>  Tue, 31 May 2022 19:56:26 +0800
+
+glj207 (1.1.1) stable; urgency=medium
+
+  * 修复图元拆分导致的死机和绘制问题
+  * 修复ocl edma读写不可见帧存比可见帧存慢的问题
+  * 修改HDMI认证-音频部分寄存器值
+  * 修复webgl及部分应用Crash问题
+  * 修复gis运行触发的两个hang机问题
+  * 支持vblank_mode自适应屏幕刷新率功能
+
+ -- pengmeng <pengmeng1440@jjgpu.com>  Tue, 26 Apr 2022 18:43:16 +0800
+
+glj207 (1.1.0) stable; urgency=medium
+
+  * 修复gpio data race问题
+  * 修复4K60Hz闪烁不亮问题
+  * 修复webgl问题
+  * 修复闪退问题
+  * 支持3.10内核
+  * 支持视频编码中断功能
+
+ -- shanjinkui <shanjinkui1308@jjgpu.com>  Sat, 09 Apr 2022 09:53:44 +0800
+
+glj207 (1.1.0-beta6) stable; urgency=medium
+
+  * 修复使用pbuffer绘制异常退出的问题
+  * 修复音频问题
+  * 修复国遥GIS仪表盘无显示的问题
+  * 修复pageflip问题
+  * 修复spill问题
+  * 修复glvnd问题
+  * 修复egl context id问题
+  * 支持edp、dvfs、kms休眠唤醒功能
+
+ -- shanjinkui <shanjinkui1308@jjgpu.com>  Thu, 31 Mar 2022 13:35:32 +0800
+
+glj207 (1.1.0-beta4) stable; urgency=medium
+
+  * 支持glvnd
+  * 支持配置文件
+  * 支持编码
+  * 支持WebGL2.0
+  * 支持OpenGLES 3.2
+  * 基本支持QT5中间件
+  * 核内核外驱动解耦
+  * 支持dvo输出
+  * 支持S3/S4电源管理
+  * 支持HDMI音频功能，但是默认禁用
+  * HDMI支持4K@60
+  * 支持多PCIE device ID方案
+  * 支持裸屏放大
+
+ -- shanjinkui <shanjinkui1308@jjgpu.com>  Sat, 19 Mar 2022 15:25:47 +0800
+
+glj207 (1.1.0-beta3) stable; urgency=medium
+
+  * 修复e5febefb版本改动导致空天院GIS启动闪退的问题
+  * always reuse vertex stream cache
+  * sync with GPU before releasing vram
+
+ -- shanjinkui <shanjinkui1308@jjgpu.com>  Fri, 18 Mar 2022 21:43:19 +0800
+
+glj207 (1.0.0-beta2) stable; urgency=medium
+
+  * 一些关于曲面细分的校正
+  * 支持从ChooseVisual设置全局反走样
+  * 修复3D窗口缩放时，边缘花屏的问题
+  * 修改Depth-Stencil纹理混合的bug
+
+ -- songweijie <songweijie1793@jjgpu.com>  Sat, 08 Jan 2022 14:48:49 +0800
+
+glj207 (1.0.0-beta) stable; urgency=medium
+
+  * 修复3D部分场景死机问题
+  * 修复xshmfence未释放导致3D窗口缩放卡死系统桌面问题
+  * 解决视频播放快进后放大卡死的问题 
+
+ -- songweijie <songweijie1793@jjgpu.com>  Sat, 08 Jan 2022 14:48:49 +0800
+
+glj207 (0.3.2-beta) stable; urgency=medium
+
+  * 修复4路4k扩展模式下，3D和视频无法上屏
+  * 修改?:运算符在IR后被优化掉的问题 
+  * 在x86上开启dma-coherent memory
+
+ -- songweijie <songweijie1793@jjgpu.com>  Tue, 04 Jan 2022 20:47:56 +0800
+
+glj207 (0.3.1-beta) stable; urgency=medium
+
+  * 关闭virtualchunk memory
+  * 修复workerthread创建失败
+  * 开启icd支持
+
+ -- songweijie <songweijie1793@jjgpu.com> Mon, 27 Dec 2021 15:48:05 +0800
+
+glj207 (0.3.0) stable; urgency=medium
+
+  * 更新x86平台解码库
+  * 修改HDMI_PHY配置解析
+  * 修复扩展屏模式下旋转花屏的问题
+  * 支持息屏，以及唤醒功能
+  * 修复ubuntu 18.04无法起桌面问题
+  * 修复播放摄像头视频卡住问题，修复截图问题
+
+ -- songweijie <songweijie1793@jjgpu.com>  Fri, 17 Dec 2021 11:11:11 +0800
+
+glj207 (0.2.2) stable; urgency=medium
+
+  * 修复显示器息屏后，不能唤醒问题
+  * 修复移动窗口视频卡死问题
+  * 增加存图功能
+  * 增加glx扩展支持
+
+ -- ligangwu <ligangwu1958@jjgpu.com>>  Tue, 07 Dec 2021 09:56:18 +0800
+
+glj207 (0.2.1) stable; urgency=medium
+
+  * 修复库链接引起的视频播放全屏失败的问题
+  * egl驱动库加载bugfix
+  * 生成GLESv2.so.2的软连接，解决gles应用无法运行的问题
+  * 修复glx扩展查询支持 
+
+ -- ligangwu <ligangwu1958@jjgpu.com>>  Thu, 02 Dec 2021 19:57:02 +0800
+
+glj207 (0.2.0) stable; urgency=medium
+
+  * 支持旋转视频显示
+  * 添加Present 3D去撕裂功能
+  * 支持anbox安卓模拟器的运行
+  * 支持4路4K@60fps
+  * 修改gpuinfo温度显示
+  * 支持opengl4.0的几何着色器
+
+ -- ligangwu <ligangwu1958@jjgpu.com>>  Wed, 01 Dec 2021 09:46:18 +0800
+
+glj207 (0.1.15) stable; urgency=medium
+
+  * fix "low memory corrupted" error
+
+ -- ligangwu <ligangwu1958@jjgpu.com>  Tue, 16 Nov 2021 16:21:37 +0800
+
+glj207 (0.1.14) stable; urgency=medium
+
+  * 添加gpuinfo功能
+  * add ringbuf function
+
+ -- ligangwu <ligangwu1958@jjgpu.com>  Tue, 16 Nov 2021 16:21:37 +0800
+
+glj207 (0.1.13) stable; urgency=medium
+
+  * 支持vdpau h265硬解
+
+ -- ligangwu <ligangwu1958@jjgpu.com>  Tue, 16 Nov 2021 16:21:37 +0800
+
+glj207 (0.1.12) stable; urgency=medium
+
+  * 修复鼠标显示不正确的问题
+  * 支持torcs
+  * readpixel修改导致unittest存图崩溃
+  * 支持1366*768分辨率
+  * fix dma_map_pape error
+
+ -- ligangwu <ligangwu1958@jjgpu.com>  Tue, 16 Nov 2021 16:21:37 +0800
+
+glj207 (0.1.11) stable; urgency=medium
+
+  * 修复composite导致ubuntu死机的问题
+  * fix exit corrupt
+  * fix gem_dumb_create but no destory
+
+ -- shanjinkui <shanjinkui1308@jjgpu.com>  Mon, 08 Nov 2021 20:33:51 +0800
+
+glj207 (0.1.10) stable; urgency=medium
+
+  * 修复h263视频显示异常的BUG
+  * 修复fbdev多屏连接4k出现白边
+  * fix 4K blackout
+
+ -- shanjinkui <shanjinkui1308@jjgpu.com>  Mon, 08 Nov 2021 20:33:32 +0800
+
+glj207 (0.1.9) stable; urgency=medium
+
+  * 修复浪潮屏幕4K不显示问题
+
+ -- shanjinkui <shanjinkui1308@jjgpu.com>  Mon, 08 Nov 2021 20:33:16 +0800
+
+glj207 (0.1.8) stable; urgency=medium
+
+  * vga truechip basic support
+  * use pure atomic helpers to implement atomic KMS
+
+ -- shanjinkui <shanjinkui1308@jjgpu.com>  Mon, 08 Nov 2021 20:32:51 +0800
+
+glj207 (0.1.7) stable; urgency=medium
+
+  * 修复XX的GIS问题
+
+ -- shanjinkui <shanjinkui1308@jjgpu.com>  Mon, 08 Nov 2021 20:32:39 +0800
+
+glj207 (0.1.6) stable; urgency=medium
+
+  * 修复了HDMI显示的部分问题
+
+ -- shanjinkui <shanjinkui1308@jjgpu.com>  Mon, 08 Nov 2021 20:32:19 +0800
+
+glj207 (0.1.5) stable; urgency=medium
+
+  * 修复了某些分辨率不能正常显示的问题;
+  * 修复了扩展屏不支持4K显示的问题;
+
+ -- shanjinkui <shanjinkui1308@jjgpu.com>  Mon, 08 Nov 2021 20:31:53 +0800
+
+glj207 (0.1.4) stable; urgency=medium
+
+  * 支持4K显示;
+
+ -- shanjinkui <shanjinkui1308@jjgpu.com>  Mon, 08 Nov 2021 20:31:35 +0800
+
+glj207 (0.1.3) stable; urgency=medium
+
+  * 修复pll锁相环可能无法锁定的问题;
+
+ -- shanjinkui <shanjinkui1308@jjgpu.com>  Mon, 08 Nov 2021 20:31:10 +0800
+
+glj207 (0.1.2) stable; urgency=medium
+
+  * 增加硬件播放视频功能，需配合1G bar固件使用;
+  * 解决3D绘制的部分问题；
+  * 修复composite导致3Dcase偶尔花屏的问题;
+
+ -- shanjinkui <shanjinkui1308@jjgpu.com>  Fri, 29 Oct 2021 11:04:58 +0800
+
+glj207 (0.1.1) stable; urgency=medium
+
+  * 解决使用9200的3D驱动无法启动桌面的问题，需配合麒麟的xorg patch使用;
+  * 解决点击桌面系统的显示器信息卡死问题;
+
+ -- shanjinkui <shanjinkui1308@jjgpu.com>  Sat, 23 Oct 2021 15:41:29 +0800
+
+glj207 (0.1.0) stable; urgency=medium
+
+  * 图站项目基础版本，可以启动桌面、运行2D、3D;
+
+ -- shanjinkui <shanjinkui1308@jjgpu.com>  Sat, 23 Oct 2021 10:46:37 +0800

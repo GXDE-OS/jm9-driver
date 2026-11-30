@@ -1,0 +1,16 @@
+Source: glj207
+Section: x11
+Priority: extra
+Maintainer: shanjinkui <shanjinkui1308@jjgpu.com>
+Build-Depends: debhelper (>= 10)
+Standards-Version: 4.5.0
+Homepage: http://www.jingjia.com
+
+Package: mwv207-dev
+Architecture: any
+Multi-Arch: foreign
+Depends: libpciaccess0, libudev1, xserver-xorg-core (>= 1.20.8-2kylin2.4k21.4), libdrm2, libglvnd0
+Conflicts: com.jingjiamicro.mwv207, com.jingjiamicro.mwv207.vaapi, mwv207, mwv207-dkms, mwv207-mesa, mwv207-mesa-dkms, mwv207-vaapi
+Replaces: com.jingjiamicro.mwv207, com.jingjiamicro.mwv207.vaapi, mwv207, mwv207-dkms, mwv207-vaapi
+Description: MWV207 driver for Xorg and GL package
+ Build by ChangSha JingJia Micro Company.
