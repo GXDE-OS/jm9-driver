@@ -1,0 +1,11 @@
+[Unit]
+Description=Switch openGL 
+#After=basic.target
+Before=display-manager.service
+
+[Service]
+ExecStart=/usr/sbin/switch-gl
+#After=display-manager.service
+
+[Install]
+WantedBy=graphical.target

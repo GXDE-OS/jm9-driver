@@ -1,0 +1,31 @@
+#!/bin/sh
+set -e
+
+case $1 in
+prereqs)
+        echo ""
+        exit 0
+        ;;
+esac
+
+if [ -e  /lib/modules/`uname -r`/kernel/kylin/gpu/jjw/mwv207/jmgpu.ko ] ; then
+    mv  /lib/modules/`uname -r`/kernel/kylin/gpu/jjw/mwv207/jmgpu.ko /lib/modules/`uname -r`/kernel/kylin/gpu/jjw/mwv207/jmgpu.ko.bak
+fi
+if [ -e  /lib/modules/`uname -r`/kernel/drivers/gpu/drm/mwv207/jmgpu.ko ] ; then
+    mv  /lib/modules/`uname -r`/kernel/drivers/gpu/drm/mwv207/jmgpu.ko /lib/modules/`uname -r`/kernel/drivers/gpu/drm/mwv207/jmgpu.ko.bak
+fi
+if [ -e  /lib/modules/`uname -r`/extra/jmgpu.ko ] ; then
+    rm /lib/modules/`uname -r`/extra/jmgpu.ko
+fi
+
+
+
+. /usr/share/initramfs-tools/hook-functions
+
+
+# add updates/jmgpu.ko modules
+copy_modules_dir updates/dkms jmgpu.ko
+
+manual_add_modules snd
+manual_add_modules snd-pcm
+manual_add_modules jmgpu

@@ -1,0 +1,1 @@
+KERNEL=="jmgpu*", MODE="0666"

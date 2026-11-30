@@ -1,0 +1,14 @@
+Package: mwv207-dev
+Source: glj207
+Version: 1.8.2-0kylin1
+Architecture: arm64
+Maintainer: shanjinkui <shanjinkui1308@jjgpu.com>
+Installed-Size: 48771
+Depends: libpciaccess0, libudev1, xserver-xorg-core (>= 1.20.8-2kylin2.4k21.4), libdrm2, libglvnd0
+Conflicts: com.jingjiamicro.mwv207, com.jingjiamicro.mwv207.vaapi, mwv207, mwv207-dkms, mwv207-mesa, mwv207-mesa-dkms, mwv207-vaapi
+Replaces: com.jingjiamicro.mwv207, com.jingjiamicro.mwv207.vaapi, mwv207, mwv207-dkms, mwv207-vaapi
+Section: x11
+Priority: extra
+Multi-Arch: foreign
+Homepage: http://www.jingjia.com
+Description: MWV207 driver for Xorg and GL package. Build by ChangSha JingJia Micro Company.
