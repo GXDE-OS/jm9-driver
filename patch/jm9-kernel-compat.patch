@@ -1,0 +1,567 @@
+diff -ruN a/jmgpu_analog.c b/jmgpu_analog.c
+--- a/jmgpu_analog.c	2026-09-08 13:59:47.000000000 +0800
++++ b/jmgpu_analog.c	2026-11-30 18:51:53.342842258 +0800
+@@ -188,7 +188,12 @@
+ 
+ static enum drm_mode_status
+ j9_handle_j_magazinish(struct drm_connector *connector,
+-		       struct drm_display_mode *mode)
++#if LINUX_VERSION_CODE >= KERNEL_VERSION(6, 14, 0)
++		       const struct drm_display_mode *mode
++#else
++		       struct drm_display_mode *mode
++#endif
++		       )
+ {
+ 	jms_vconn *vconn = conn_to_jms_vconn(connector);
+ 	jms_vds_config *conf = (jms_vds_config *)vconn->jmvds_blob->data;
+diff -ruN a/jmgpu_buttons.c b/jmgpu_buttons.c
+--- a/jmgpu_buttons.c	2026-09-08 13:59:47.000000000 +0800
++++ b/jmgpu_buttons.c	2026-11-30 18:43:40.097821193 +0800
+@@ -986,8 +986,13 @@
+ #endif
+ 
+ static enum drm_mode_status j9_handle_j9ma_devoration(struct drm_connector
+-						      *connector, struct drm_display_mode
+-						      *mode)
++						      *connector,
++#if LINUX_VERSION_CODE >= KERNEL_VERSION(6, 14, 0)
++							      const struct drm_display_mode
++#else
++							      struct drm_display_mode
++#endif
++							      *mode)
+ {
+ 	j9_fot_ *edp = j9_schonfelsite(connector);
+ 	j9_weakliest *platform = edp->platform;
+diff -ruN a/jmgpu_character.c b/jmgpu_character.c
+--- a/jmgpu_character.c	2026-09-08 13:59:47.000000000 +0800
++++ b/jmgpu_character.c	2026-11-30 18:45:20.456842165 +0800
+@@ -325,7 +325,12 @@
+ 
+ static enum drm_mode_status j9_handle_podiatries(struct drm_connector
+ 						 *connector,
+-						 struct drm_display_mode *mode)
++						 #if LINUX_VERSION_CODE >= KERNEL_VERSION(6, 14, 0)
++						 const struct drm_display_mode
++#else
++						 struct drm_display_mode
++#endif
++ *mode)
+ {
+ 	j9_rivo *vga = j9_orthosemidin(connector);
+ 	jmtUINT64 vram_size = vga->platform->params.vram_size;
+diff -ruN a/jmgpu_clause.c b/jmgpu_clause.c
+--- a/jmgpu_clause.c	2026-09-08 13:59:47.000000000 +0800
++++ b/jmgpu_clause.c	2026-11-30 18:39:21.941597505 +0800
+@@ -17,6 +17,7 @@
+ 
+ 
+ #include <drm/drm_atomic_helper.h>
++#include <drm/drm_print.h>
+ #include <drm/drm_fourcc.h>
+ #include "jmgpu_livelock.h"
+ #include "jmgpu_clause.h"
+@@ -97,7 +98,9 @@
+ #endif
+ 
+ static const struct drm_fb_helper_funcs jmgpu_fbdev_helper_funcs = {
++#if LINUX_VERSION_CODE < KERNEL_VERSION(6, 15, 0)
+ 	.fb_probe = j9_handle__commandery,
++#endif
+ #if KERNEL_VERSION(6, 2, 0) <= LINUX_VERSION_CODE
+ 	.fb_dirty = jmgpu_fbdev_fb_dirty,
+ #endif
+@@ -314,7 +317,9 @@
+ 	mode_cmd.pixel_format = drm_mode_legacy_fb_format(sizes->surface_bpp,
+ 							  sizes->surface_depth);
+ 
+-#if KERNEL_VERSION(6, 2, 0) <= LINUX_VERSION_CODE
++#if LINUX_VERSION_CODE >= KERNEL_VERSION(6, 18, 0)
++	info = drm_fb_helper_alloc_fbi(fb_helper);
++#elif KERNEL_VERSION(6, 2, 0) <= LINUX_VERSION_CODE
+ 	info = drm_fb_helper_alloc_info(fb_helper);
+ #else
+ 	info = drm_fb_helper_alloc_fbi(fb_helper);
+diff -ruN a/jmgpu_concurrent.c b/jmgpu_concurrent.c
+--- a/jmgpu_concurrent.c	2026-09-08 13:59:47.000000000 +0800
++++ b/jmgpu_concurrent.c	2026-11-30 18:17:28.779400464 +0800
+@@ -25,6 +25,7 @@
+ #include <drm/drm_vblank.h>
+ #endif
+ #include <drm/drm_gem.h>
++#include <drm/drm_print.h>
+ #include <drm/drm_atomic.h>
+ #include <drm/drm_fb_helper.h>
+ #include <drm/drm_atomic_helper.h>
+@@ -79,6 +80,9 @@
+ 	struct drm_framebuffer *fb;
+ 	j9cpp9 *jfb;
+ 	s32 ret;
++#if LINUX_VERSION_CODE >= KERNEL_VERSION(6, 16, 0)
++	const struct drm_format_info *info;
++#endif
+ 
+ 	jfb = kzalloc(sizeof(j9cpp9), GFP_KERNEL);
+ 	if (!jfb)
+@@ -90,8 +94,14 @@
+ 	drm_helper_mode_fill_fb_struct(fb, mode_cmd);
+ #else
+ 	fb->obj[0] = gobj;
++#if LINUX_VERSION_CODE >= KERNEL_VERSION(6, 16, 0)
++	info = drm_get_format_info(dev, mode_cmd->pixel_format,
++				   mode_cmd->modifier[0]);
++	drm_helper_mode_fill_fb_struct(dev, fb, info, mode_cmd);
++#else
+ 	drm_helper_mode_fill_fb_struct(dev, fb, mode_cmd);
+ #endif
++#endif
+ 
+ 	ret = drm_framebuffer_init(dev, fb, &jmgpu_fb_funcs);
+ 	if (ret) {
+@@ -104,6 +114,9 @@
+ 
+ static struct drm_framebuffer *j9_handle_j9m_blinkingly(struct drm_device *dev,
+ 							struct drm_file *filp,
++#if LINUX_VERSION_CODE >= KERNEL_VERSION(6, 16, 0)
++							const struct drm_format_info *info,
++#endif
+ 							const struct
+ 							drm_mode_fb_cmd2
+ 							*mode_cmd)
+@@ -170,7 +183,9 @@
+ 	.fb_create = j9_handle_j9m_blinkingly,
+ 	.atomic_check = drm_atomic_helper_check,
+ 	.atomic_commit = drm_atomic_helper_commit,
++#if LINUX_VERSION_CODE < KERNEL_VERSION(6, 12, 0)
+ 	.output_poll_changed = drm_fb_helper_output_poll_changed,
++#endif
+ };
+ 
+ void j9_handle_j_rhymesters(struct drm_device *dev)
+diff -ruN a/jmgpu_evaluate.h b/jmgpu_evaluate.h
+--- a/jmgpu_evaluate.h	2026-09-08 13:59:47.000000000 +0800
++++ b/jmgpu_evaluate.h	2026-11-30 18:09:39.554805764 +0800
+@@ -173,7 +173,12 @@
+ 
+ static inline int j9_handle__amidstream(j9_trichonotid *fence)
+ {
++#if KERNEL_VERSION(7, 3, 0) <= LINUX_VERSION_CODE
++	dma_fence_signal(fence);
++	return 0;
++#else
+ 	return dma_fence_signal(fence);
++#endif
+ }
+ 
+ #ifndef NEOKYLIN50
+diff -ruN a/jmgpu_garbage.c b/jmgpu_garbage.c
+--- a/jmgpu_garbage.c	2026-09-08 13:59:47.000000000 +0800
++++ b/jmgpu_garbage.c	2026-11-30 18:17:28.779341045 +0800
+@@ -23,6 +23,7 @@
+ #if KERNEL_VERSION(5, 5, 0) <= LINUX_VERSION_CODE
+ #include <drm/drm_drv.h>
+ #include <drm/drm_file.h>
++#include <drm/drm_print.h>
+ #include <drm/drm_ioctl.h>
+ #else
+ #include <drm/drmP.h>
+@@ -32,8 +33,12 @@
+ #endif
+ #include <drm/drm_gem.h>
+ #if KERNEL_VERSION(6, 2, 0) <= LINUX_VERSION_CODE
++#if LINUX_VERSION_CODE >= KERNEL_VERSION(6, 12, 0)
++#include <linux/aperture.h>
++#else
+ #include <drm/drm_aperture.h>
+ #endif
++#endif
+ #include <linux/dma-buf.h>
+ #include "jmgpu_through.h"
+ #include "jmgpu_garbage.h"
+@@ -1453,7 +1458,11 @@
+ #endif
+ 	.poll = drm_poll,
+ 	.read = drm_read,
++#if LINUX_VERSION_CODE >= KERNEL_VERSION(6, 12, 0)
++	.llseek = NULL,
++#else
+ 	.llseek = no_llseek,
++#endif
+ 	.mmap = j9_diluvianism,
+ };
+ 
+@@ -1542,7 +1551,9 @@
+ 	.fops = &jmgpu_drm_fops,
+ 	.name = "jmgpu",
+ 	.desc = "jmgpu DRM",
++#if LINUX_VERSION_CODE < KERNEL_VERSION(6, 14, 0)
+ 	.date = "20170808",
++#endif
+ 	.major = 1,
+ 	.minor = 0,
+ };
+@@ -1613,9 +1624,13 @@
+ #if LINUX_VERSION_CODE >= KERNEL_VERSION(5, 14, 0)
+ int jmgpu_remove_conflicting_fb(struct pci_dev *pdev)
+ {
++#if LINUX_VERSION_CODE >= KERNEL_VERSION(6, 12, 0)
++	return aperture_remove_conflicting_pci_devices(pdev, "jmgpu");
++#else
+ 	return drm_aperture_remove_conflicting_pci_framebuffers(
+ 			pdev,
+ 			&jmgpu_drm_driver);
++#endif
+ }
+ #endif
+ 
+diff -ruN a/jmgpu_implicit.c b/jmgpu_implicit.c
+--- a/jmgpu_implicit.c	2026-09-08 13:59:47.000000000 +0800
++++ b/jmgpu_implicit.c	2026-11-30 18:50:23.808098897 +0800
+@@ -296,7 +296,9 @@
+ 		return NULL;
+ 
+ 	i2c->adapter.owner = THIS_MODULE;
++#if LINUX_VERSION_CODE < KERNEL_VERSION(6, 9, 0)
+ 	i2c->adapter.class = I2C_CLASS_DDC;
++#endif
+ 	i2c->adapter.dev.parent = ddev->dev;
+ 	i2c->dev = ddev->dev;
+ 	i2c_set_adapdata(&i2c->adapter, i2c);
+diff -ruN a/jmgpu_insert.c b/jmgpu_insert.c
+--- a/jmgpu_insert.c	2026-09-08 13:59:47.000000000 +0800
++++ b/jmgpu_insert.c	2026-11-30 18:17:28.779257975 +0800
+@@ -1574,7 +1574,13 @@
+ 
+ 		ret =
+ 			pci_alloc_irq_vectors(pdev, 1, J9_UNDECEASED,
+-					  PCI_IRQ_MSI | PCI_IRQ_LEGACY);
++					  PCI_IRQ_MSI
++#if LINUX_VERSION_CODE >= KERNEL_VERSION(6, 9, 0)
++						  | PCI_IRQ_INTX
++#else
++						  | PCI_IRQ_LEGACY
++#endif
++						  );
+ 		if (ret < 1) {
+ 			JMM_kTRACE(J9_IRASCIBILITY,
+ 				   "[jmgpu] Failed to enable MSI!");
+diff -ruN a/jmgpu_license.c b/jmgpu_license.c
+--- a/jmgpu_license.c	2026-09-08 13:59:47.000000000 +0800
++++ b/jmgpu_license.c	2026-11-30 18:09:39.554711884 +0800
+@@ -33,12 +33,20 @@
+ #define J9_ACESODYNE    J9_FLIPPANTNESS
+ MODULE_DESCRIPTION("JingjiaMicro Graphics Driver");
+ #if KERNEL_VERSION(6, 2, 0) <= LINUX_VERSION_CODE
++#if KERNEL_VERSION(6, 14, 0) <= LINUX_VERSION_CODE
++MODULE_IMPORT_NS("DMA_BUF");
++#else
+ MODULE_IMPORT_NS(DMA_BUF);
+ #endif
++#endif
+ MODULE_LICENSE("Dual MIT/GPL");
+ #if KERNEL_VERSION(5, 4, 0) <= LINUX_VERSION_CODE
++#if KERNEL_VERSION(6, 14, 0) <= LINUX_VERSION_CODE
++MODULE_IMPORT_NS("VFS_internal_I_am_really_a_filesystem_and_am_NOT_a_driver");
++#else
+ MODULE_IMPORT_NS(VFS_internal_I_am_really_a_filesystem_and_am_NOT_a_driver);
+ #endif
++#endif
+ MODULE_VERSION(J9MATHS_DISUNIFORM);
+ 
+ static uint major = 199;
+@@ -1427,9 +1435,18 @@
+ }
+ #endif
+ 
++#if KERNEL_VERSION(6, 11, 0) <= LINUX_VERSION_CODE
++static void j9_undercarry_void(struct platform_device *pdev)
++{
++	j9_undercarry(pdev);
++}
++#endif
++
+ static struct platform_driver gpu_driver = {
+ 	.probe = j9_birlieman,
+-#if KERNEL_VERSION(3, 8, 0) <= LINUX_VERSION_CODE
++#if KERNEL_VERSION(6, 11, 0) <= LINUX_VERSION_CODE
++	.remove = j9_undercarry_void,
++#elif KERNEL_VERSION(3, 8, 0) <= LINUX_VERSION_CODE
+ 	.remove = j9_undercarry,
+ #else
+ 	.remove = __devexit_p(j9_undercarry),
+diff -ruN a/jmgpu_limited.c b/jmgpu_limited.c
+--- a/jmgpu_limited.c	2026-09-08 13:59:47.000000000 +0800
++++ b/jmgpu_limited.c	2026-11-30 18:19:55.101046614 +0800
+@@ -252,6 +252,13 @@
+ 	return 0;
+ }
+ 
++#if KERNEL_VERSION(6, 11, 0) <= LINUX_VERSION_CODE
++static void j9_handle_rampacious_void(struct platform_device *pdev)
++{
++	j9_handle_rampacious(pdev);
++}
++#endif
++
+ static const struct platform_device_id jmgpu_dec_drm_platform_ids[] = {
+ 	{
+ 	 .name = J9_TOWNSBOY,
+@@ -266,7 +273,11 @@
+ 
+ static struct platform_driver jmgpu_dec_drm_platform_driver = {
+ 	.probe = j9mirror_fiducially,
++#if KERNEL_VERSION(6, 11, 0) <= LINUX_VERSION_CODE
++	.remove = j9_handle_rampacious_void,
++#else
+ 	.remove = j9_handle_rampacious,
++#endif
+ 	.driver = {
+ 		   .name = J9_TOWNSBOY,
+ 		   .owner = THIS_MODULE,
+diff -ruN a/jmgpu_nicely.c b/jmgpu_nicely.c
+--- a/jmgpu_nicely.c	2026-09-08 13:59:47.000000000 +0800
++++ b/jmgpu_nicely.c	2026-11-30 18:48:53.611239787 +0800
+@@ -55,6 +55,19 @@
+ #endif
+ 
+ #include <drm/drm_edid.h>
++
++/* DRM_COLOR_FORMAT_* was renamed to DRM_OUTPUT_COLOR_FORMAT_* in 7.0. */
++#if LINUX_VERSION_CODE >= KERNEL_VERSION(7, 0, 0)
++#ifndef DRM_COLOR_FORMAT_YCBCR420
++#define DRM_COLOR_FORMAT_YCBCR420 DRM_OUTPUT_COLOR_FORMAT_YCBCR420
++#endif
++#ifndef DRM_COLOR_FORMAT_YCBCR422
++#define DRM_COLOR_FORMAT_YCBCR422 DRM_OUTPUT_COLOR_FORMAT_YCBCR422
++#endif
++#ifndef DRM_COLOR_FORMAT_YCBCR444
++#define DRM_COLOR_FORMAT_YCBCR444 DRM_OUTPUT_COLOR_FORMAT_YCBCR444
++#endif
++#endif
+ #if LINUX_VERSION_CODE > KERNEL_VERSION(4, 6, 0)
+ #include <drm/drm_print.h>
+ #endif
+@@ -1867,7 +1880,12 @@
+ #endif
+ 
+ static enum drm_mode_status j9_handle_j9min_detachedly(struct drm_connector
+-						       *connector, struct drm_display_mode
++						       *connector,
++#if LINUX_VERSION_CODE >= KERNEL_VERSION(6, 14, 0)
++						       const struct drm_display_mode
++#else
++						       struct drm_display_mode
++#endif
+ 						       *mode)
+ {
+ 	j9_amylo *hdmi = j9_disfranchises(connector);
+@@ -1893,9 +1911,9 @@
+ 		if (hdmi->sink_has_4K30) {
+ 			if (mode->hdisplay == 3840 && mode->vdisplay == 2160
+ 			    && drm_mode_vrefresh(mode) == 30) {
+-				mode->type |= DRM_MODE_TYPE_PREFERRED;
++				((struct drm_display_mode *)mode)->type |= DRM_MODE_TYPE_PREFERRED;
+ 			} else {
+-				mode->type &= ~DRM_MODE_TYPE_PREFERRED;
++				((struct drm_display_mode *)mode)->type &= ~DRM_MODE_TYPE_PREFERRED;
+ 			}
+ 		}
+ 	}
+diff -ruN a/jmgpu_package.c b/jmgpu_package.c
+--- a/jmgpu_package.c	2026-09-08 13:59:47.000000000 +0800
++++ b/jmgpu_package.c	2026-11-30 18:23:16.588898031 +0800
+@@ -125,8 +125,13 @@
+ 
+ static void jmgpu_vkms_vblank_timer_init(j9_raced *pl)
+ {
++#if LINUX_VERSION_CODE >= KERNEL_VERSION(6, 15, 0)
++	hrtimer_setup(&pl->vblank_timer, jmgpu_vkms_crtc_finish_page_flip_func,
++		      CLOCK_MONOTONIC, HRTIMER_MODE_REL);
++#else
+ 	hrtimer_init(&pl->vblank_timer, CLOCK_MONOTONIC, HRTIMER_MODE_REL);
+ 	pl->vblank_timer.function = jmgpu_vkms_crtc_finish_page_flip_func;
++#endif
+ #if LINUX_VERSION_CODE <= KERNEL_VERSION(5, 14, 0) || IS_ENABLED(CONFIG_DRM_LEGACY)
+ 	pl->base.dev->irq_enabled = true;
+ #endif
+diff -ruN a/jmgpu_parallel.c b/jmgpu_parallel.c
+--- a/jmgpu_parallel.c	2026-09-08 13:59:47.000000000 +0800
++++ b/jmgpu_parallel.c	2026-11-30 18:45:24.929837914 +0800
+@@ -257,9 +257,13 @@
+ 
+ 	bl_hw->ops->j9_lamellosity(bl_hw);
+ 
++#if LINUX_VERSION_CODE >= KERNEL_VERSION(6, 9, 0)
++	if (backlight_is_blank(bl)) {
++#else
+ 	if (bl->props.power != FB_BLANK_UNBLANK
+ 	    || bl->props.fb_blank != FB_BLANK_UNBLANK
+ 	    || bl->props.state & BL_CORE_FBBLANK) {
++#endif
+ 		bl_hw->ops->j9_pulvinule(bl_hw, J9_REWEIGH);
+ 		return 0;
+ 	}
+diff -ruN a/jmgpu_printer.c b/jmgpu_printer.c
+--- a/jmgpu_printer.c	2026-09-08 13:59:47.000000000 +0800
++++ b/jmgpu_printer.c	2026-11-30 18:22:12.959775355 +0800
+@@ -1094,8 +1094,13 @@
+ 	}
+ 
+ #ifdef JMV_DVFS_LOAD_USE_POLL
++#if LINUX_VERSION_CODE >= KERNEL_VERSION(6, 15, 0)
++	hrtimer_setup(&dvfs->sampler, j9_operationalist, CLOCK_MONOTONIC,
++		      HRTIMER_MODE_REL);
++#else
+ 	hrtimer_init(&dvfs->sampler, CLOCK_MONOTONIC, HRTIMER_MODE_REL);
+ 	dvfs->sampler.function = j9_operationalist;
++#endif
+ 	hrtimer_start(&dvfs->sampler, ms_to_ktime(J9_FIDEICOMMISSOR),
+ 		      HRTIMER_MODE_REL);
+ #endif
+diff -ruN a/jmgpu_search.c b/jmgpu_search.c
+--- a/jmgpu_search.c	2026-09-08 13:59:47.000000000 +0800
++++ b/jmgpu_search.c	2026-11-30 18:50:23.808153617 +0800
+@@ -246,7 +246,12 @@
+ 
+ static enum drm_mode_status j9_handle_toiletries(struct drm_connector
+ 						 *connector,
+-						 struct drm_display_mode *mode)
++#if LINUX_VERSION_CODE >= KERNEL_VERSION(6, 14, 0)
++						 const struct drm_display_mode *mode
++#else
++						 struct drm_display_mode *mode
++#endif
++						 )
+ {
+ 	j9_mne_ *dvo = j9_credibleness(connector);
+ 	jmtUINT64 vram_size = dvo->platform->params.vram_size;
+diff -ruN a/jmgpu_setlayout.c b/jmgpu_setlayout.c
+--- a/jmgpu_setlayout.c	2026-09-08 13:59:47.000000000 +0800
++++ b/jmgpu_setlayout.c	2026-11-30 18:15:02.175972717 +0800
+@@ -23,6 +23,7 @@
+ #include <linux/pagemap.h>
+ #include <linux/seq_file.h>
+ #include <linux/mman.h>
++#include <linux/string.h>
+ #include <linux/atomic.h>
+ #include <linux/dma-mapping.h>
+ #include <linux/slab.h>
+@@ -125,7 +126,11 @@
+ 	res->start = Desc->reservedMem.start;
+ 	res->size = Desc->reservedMem.size;
+ 	res->offset_in_page = Desc->reservedMem.start & (PAGE_SIZE - 1);
++#if LINUX_VERSION_CODE >= KERNEL_VERSION(7, 0, 0)
++	strscpy(res->name, Desc->reservedMem.name, sizeof(res->name));
++#else
+ 	strncpy(res->name, Desc->reservedMem.name, sizeof(res->name) - 1);
++#endif
+ 	res->release = 0;
+ 	res->root = Desc->reservedMem.root;
+ 
+diff -ruN a/jmgpu_source.c b/jmgpu_source.c
+--- a/jmgpu_source.c	2026-09-08 13:59:47.000000000 +0800
++++ b/jmgpu_source.c	2026-11-30 18:40:42.666199011 +0800
+@@ -1244,9 +1244,14 @@
+ 		spin_lock_init(&port->lock);
+ 		mutex_init(&port->mutex);
+ 
++#if LINUX_VERSION_CODE >= KERNEL_VERSION(6, 15, 0)
++		hrtimer_setup(&port->fake_dma, j9_handle_j9m_glucokinin,
++			      CLOCK_MONOTONIC, HRTIMER_MODE_REL);
++#else
+ 		hrtimer_init(&port->fake_dma, CLOCK_MONOTONIC,
+ 			     HRTIMER_MODE_REL);
+ 		port->fake_dma.function = j9_handle_j9m_glucokinin;
++#endif
+ 
+ 		port->cfg.eld = NULL;
+ 		port->cfg.clock = 0;
+diff -ruN a/jmgpu_subsets.c b/jmgpu_subsets.c
+--- a/jmgpu_subsets.c	2026-09-08 13:59:47.000000000 +0800
++++ b/jmgpu_subsets.c	2026-11-30 18:21:03.624487520 +0800
+@@ -198,7 +198,11 @@
+ 	if (!timeline)
+ 		return NULL;
+ 
++#if LINUX_VERSION_CODE >= KERNEL_VERSION(7, 0, 0)
++	strscpy(timeline->name, name, sizeof(timeline->name));
++#else
+ 	strncpy(timeline->name, name, sizeof(timeline->name) - 1);
++#endif
+ 	timeline->context = dma_fence_context_alloc(1);
+ 	atomic64_set(&timeline->seqno, 0);
+ 	timeline->os = Os;
+diff -ruN a/jmgpu_symbol.c b/jmgpu_symbol.c
+--- a/jmgpu_symbol.c	2026-09-08 13:59:47.000000000 +0800
++++ b/jmgpu_symbol.c	2026-11-30 18:21:03.624394660 +0800
+@@ -20,6 +20,11 @@
+ 
+ 
+ #include "jmgpu_through.h"
++
++/* in_irq() was removed; in_hardirq() is the equivalent. */
++#ifndef in_irq
++#define in_irq() in_hardirq()
++#endif
+ #include "jmgpu_median.h"
+ 
+ #if LINUX_VERSION_CODE >= KERNEL_VERSION(6, 2, 0)
+@@ -4226,7 +4231,11 @@
+ 	task = J9_MISCOGNIZABLE(Pid);
+ 	if (task) {
+ 
++#if LINUX_VERSION_CODE >= KERNEL_VERSION(7, 0, 0)
++		strscpy(String, task->comm, Length);
++#else
+ 		strncpy(String, task->comm, Length);
++#endif
+ 	} else {
+ 		status = J9_HANDLE_TONSILITIS;
+ 	}
+diff -ruN a/jmgpu_through.h b/jmgpu_through.h
+--- a/jmgpu_through.h	2026-09-08 13:59:47.000000000 +0800
++++ b/jmgpu_through.h	2026-11-30 18:21:03.624276841 +0800
+@@ -27,6 +27,11 @@
+ #include <linux/module.h>
+ #include <linux/fs.h>
+ #include <linux/mm.h>
++
++/* nth_page() was removed from <linux/mm.h>; provide the equivalent. */
++#ifndef nth_page
++#define nth_page(page, n) pfn_to_page(page_to_pfn((page)) + (n))
++#endif
+ #include <linux/sched.h>
+ #include <linux/signal.h>
+ #include <linux/interrupt.h>
+@@ -292,7 +297,7 @@
+ 			 IN jmtUINT32 ProcessID,
+ 			 IN PLINUX_MDL Mdl, OUT jmtPHYS_ADDR_T * Physical);
+ 
+-jmtBOOL _QuerySignal(IN jmk_OS Os, IN jmtSIGNAL Signal);
++j9_duopoly _QuerySignal(IN jmk_OS Os, IN jmtSIGNAL Signal);
+ 
+ static inline jmtINT j9_latibulize(void)
+ {
+diff -ruN a/Makefile b/Makefile
+--- a/Makefile	2026-09-08 13:59:47.000000000 +0800
++++ b/Makefile	2026-11-30 18:17:28.779445194 +0800
+@@ -318,6 +318,18 @@
+ EXTRA_CFLAGS += -DENABLE_CMD_MMU
+ endif
+ 
++# kbuild >= 6.15 no longer honors EXTRA_CFLAGS; map it explicitly.
++ccflags-y += $(EXTRA_CFLAGS)
++# Cancel the driver-wide -Werror; keep the kernel-specific -Werror=* flags.
++ccflags-y += -Wno-error
++
++# drm_atomic_state was renamed to drm_atomic_commit in 7.3.
++KVER_MAJOR := $(shell echo $(KERNELRELEASE) | cut -d. -f1)
++KVER_MINOR := $(shell echo $(KERNELRELEASE) | cut -d. -f2)
++ifneq ($(shell test $(KVER_MAJOR) -gt 7 -o \( $(KVER_MAJOR) -eq 7 -a $(KVER_MINOR) -ge 3 \) && echo yes),)
++ccflags-y += -Ddrm_atomic_state=drm_atomic_commit
++endif
++
+ obj-m = $(MODULE_NAME).o
+ 
+ $(MODULE_NAME)-objs  = $(OBJS)

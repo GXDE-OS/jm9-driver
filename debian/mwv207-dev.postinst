@@ -76,10 +76,29 @@ function enable-switch-gl() {
 }
 
 function update_dkms() {
-	dkms add -m $DKMS_NAME -v $DKMS_VERSION
-	dkms build -m $DKMS_NAME -v $DKMS_VERSION
-	dkms install -m $DKMS_NAME -v $DKMS_VERSION
-        # initramfs 重建改由 dpkg 触发器处理，见 debian/mwv207-dev.triggers
+	# 源码只需注册一次；构建/安装按内核版本逐个进行。
+	dkms add -m $DKMS_NAME -v $DKMS_VERSION 2>/dev/null || true
+
+	local kdir kver built=0 failed=0
+	for kdir in /lib/modules/*; do
+		# 没有对应头文件（build 符号链接）的内核无法编译，跳过。
+		[ -d "$kdir/build" ] || continue
+		kver=$(basename "$kdir")
+		if dkms build -m $DKMS_NAME -v $DKMS_VERSION -k "$kver" \
+			&& dkms install -m $DKMS_NAME -v $DKMS_VERSION -k "$kver"; then
+			built=$((built + 1))
+		else
+			echo "W: mwv207 DKMS build/install failed for kernel $kver" >&2
+			failed=$((failed + 1))
+		fi
+	done
+
+	# 若没有任何带头文件内核（异常环境），退回 DKMS 默认行为（当前内核）。
+	if [ "$built" -eq 0 ] && [ "$failed" -eq 0 ]; then
+		dkms build -m $DKMS_NAME -v $DKMS_VERSION || true
+		dkms install -m $DKMS_NAME -v $DKMS_VERSION || true
+	fi
+	# initramfs 重建改由 dpkg 触发器处理，见 debian/mwv207-dev.triggers
 }
 
 
