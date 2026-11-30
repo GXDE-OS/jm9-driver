@@ -1,6 +1,6 @@
 #!/bin/bash
 DKMS_NAME=mwv207
-DKMS_VERSION=1.8.2-0kylin1
+DKMS_VERSION=1.8.3-0kylin1
 
 CPU=`LANG=en uname -m`
 OS=`cat /etc/os-release | sed -n '/^ID=/p' | sed -e 's/"//g' -e 's/ID=//g'`

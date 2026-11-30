@@ -1,3 +1,11 @@
+glj207 (1.8.3-0kylin1) stable; urgency=medium
+
+  * 改为构建时自动下载厂商上游驱动包，不再随仓库分发驱动文件
+  * 集成内核兼容性补丁（6.6 / 6.18 / 7.3）
+  * DKMS 构建覆盖所有已安装内核
+
+ -- jingjia <jingjia@jingjia-GW-001M1A-FTF>  Mon, 30 Nov 2026 21:58:00 +0800
+
 glj207 (1.8.2-0kylin1) stable; urgency=medium
 
   * 修复UOS系统桌面动态屏保加载失败问题

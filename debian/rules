@@ -4,33 +4,34 @@
 DEB_HOST_ARCH ?= $(shell dpkg-architecture -qDEB_HOST_ARCH)
 
 PKG := mwv207-dev
-# 预构建文件按架构放在 <arch>/ 下，只安装 etc/opt/usr。
-# <arch>/DEBIAN/ 仅供参考；真正的 DEBIAN/ 由 dpkg-buildpackage 生成。
-SRC_DIR := $(DEB_HOST_ARCH)
-DKMS_SRC := mwv207-1.8.2-0kylin1
+# 上游驱动按架构从厂商服务器下载（不再随仓库分发）。
+UPSTREAM_SCRIPT := debian/get-upstream.sh
+UPSTREAM_DIR := debian/upstream-$(DEB_HOST_ARCH)
+DKMS_SRC := mwv207-1.8.3-0kylin1
 KCOMPAT_PATCH := patch/jm9-kernel-compat.patch
 
 %:
 	dh $@
 
-# 仓库中只有厂商预构建好的文件，没有需要配置或编译的源码。
+# 上游驱动二进制已预编译，仓库中没有需要配置或编译的源码。
 override_dh_auto_configure:
 override_dh_auto_build:
 override_dh_auto_test:
 
-# 按目标架构把预构建文件装入包构建目录。
+# 下载上游驱动包并装入包构建目录。
 override_dh_auto_install:
-	@if [ ! -d "$(SRC_DIR)" ]; then \
-		echo "E: 找不到架构 $(DEB_HOST_ARCH) 的预构建目录 $(SRC_DIR)" >&2; \
-		echo "   可用架构: amd64 arm64" >&2; \
-		exit 1; \
-	fi
+	$(UPSTREAM_SCRIPT) $(DEB_HOST_ARCH) $(UPSTREAM_DIR)
 	mkdir -p debian/$(PKG)
-	cp -a $(SRC_DIR)/etc $(SRC_DIR)/opt $(SRC_DIR)/usr debian/$(PKG)/
+	cp -a $(UPSTREAM_DIR)/etc $(UPSTREAM_DIR)/opt $(UPSTREAM_DIR)/usr debian/$(PKG)/
 	# 文档元数据由 debian/changelog、debian/copyright 生成，移除参考包里的副本。
 	rm -rf debian/$(PKG)/usr/share/doc/$(PKG)
-	# 在打包副本上应用内核兼容性补丁；<arch>/ 下的原始 DKMS 源码保持不变。
+	# 在打包副本上应用内核兼容性补丁。
 	patch -p1 --forward --directory=debian/$(PKG)/usr/src/$(DKMS_SRC) < $(KCOMPAT_PATCH)
+
+# 清理下载的上游文件。
+override_dh_clean:
+	dh_clean
+	rm -rf $(UPSTREAM_DIR)
 
 # 驱动二进制已预编译，保持原样，不做 strip / shlibs 扫描。
 override_dh_strip:

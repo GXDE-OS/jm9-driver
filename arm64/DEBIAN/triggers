@@ -1,4 +1,0 @@
-# 通过 dpkg 触发器规范调用 update-initramfs：
-# 本包状态变更（安装/升级/卸载）时激活触发器，
-# 由 initramfs-tools（interest-await update-initramfs）在 dpkg 事务末尾统一重建 initramfs
-activate-noawait update-initramfs

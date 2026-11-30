@@ -1,6 +1,6 @@
 #!/bin/sh
 DKMS_NAME=mwv207
-DKMS_VERSION=1.8.2-0kylin1
+DKMS_VERSION=1.8.3-0kylin1
 
 # 卸载已加载的 jmgpu 内核模块：仅 dkms remove 删除 .ko 文件不会卸载运行中的模块，
 # 会残留设备节点（/dev/jmgpu*、/dev/dri/card*）并持续在 dmesg 打印 jmgpu 日志。
