@@ -1,6 +1,6 @@
 diff -ruN a/jmgpu_analog.c b/jmgpu_analog.c
 --- a/jmgpu_analog.c	2026-09-08 13:59:47.000000000 +0800
-+++ b/jmgpu_analog.c	2026-11-30 18:51:53.342842258 +0800
++++ b/jmgpu_analog.c	2026-12-05 17:17:18.343086240 +0800
 @@ -188,7 +188,12 @@
  
  static enum drm_mode_status
@@ -17,7 +17,7 @@ diff -ruN a/jmgpu_analog.c b/jmgpu_analog.c
  	jms_vds_config *conf = (jms_vds_config *)vconn->jmvds_blob->data;
 diff -ruN a/jmgpu_buttons.c b/jmgpu_buttons.c
 --- a/jmgpu_buttons.c	2026-09-08 13:59:47.000000000 +0800
-+++ b/jmgpu_buttons.c	2026-11-30 18:43:40.097821193 +0800
++++ b/jmgpu_buttons.c	2026-12-05 17:17:18.343233688 +0800
 @@ -986,8 +986,13 @@
  #endif
  
@@ -36,7 +36,7 @@ diff -ruN a/jmgpu_buttons.c b/jmgpu_buttons.c
  	j9_weakliest *platform = edp->platform;
 diff -ruN a/jmgpu_character.c b/jmgpu_character.c
 --- a/jmgpu_character.c	2026-09-08 13:59:47.000000000 +0800
-+++ b/jmgpu_character.c	2026-11-30 18:45:20.456842165 +0800
++++ b/jmgpu_character.c	2026-12-05 17:17:18.343378915 +0800
 @@ -325,7 +325,12 @@
  
  static enum drm_mode_status j9_handle_podiatries(struct drm_connector
@@ -53,7 +53,7 @@ diff -ruN a/jmgpu_character.c b/jmgpu_character.c
  	jmtUINT64 vram_size = vga->platform->params.vram_size;
 diff -ruN a/jmgpu_clause.c b/jmgpu_clause.c
 --- a/jmgpu_clause.c	2026-09-08 13:59:47.000000000 +0800
-+++ b/jmgpu_clause.c	2026-11-30 18:39:21.941597505 +0800
++++ b/jmgpu_clause.c	2026-12-05 17:17:29.254091204 +0800
 @@ -17,6 +17,7 @@
  
  
@@ -62,6 +62,15 @@ diff -ruN a/jmgpu_clause.c b/jmgpu_clause.c
  #include <drm/drm_fourcc.h>
  #include "jmgpu_livelock.h"
  #include "jmgpu_clause.h"
+@@ -85,7 +86,7 @@
+ 
+ 
+ 
+-static s32 j9_handle__commandery(struct drm_fb_helper *helper,
++s32 j9_handle__commandery(struct drm_fb_helper *helper,
+ 				 struct drm_fb_helper_surface_size *sizes);
+ 
+ #if KERNEL_VERSION(6, 2, 0) <= LINUX_VERSION_CODE
 @@ -97,7 +98,9 @@
  #endif
  
@@ -72,6 +81,15 @@ diff -ruN a/jmgpu_clause.c b/jmgpu_clause.c
  #if KERNEL_VERSION(6, 2, 0) <= LINUX_VERSION_CODE
  	.fb_dirty = jmgpu_fbdev_fb_dirty,
  #endif
+@@ -290,7 +293,7 @@
+ 	.deferred_io = j9_cholinesterase,
+ };
+ 
+-static s32 j9_handle__commandery(struct drm_fb_helper *fb_helper,
++s32 j9_handle__commandery(struct drm_fb_helper *fb_helper,
+ 				 struct drm_fb_helper_surface_size *sizes)
+ {
+ 	struct drm_mode_fb_cmd2 mode_cmd;
 @@ -314,7 +317,9 @@
  	mode_cmd.pixel_format = drm_mode_legacy_fb_format(sizes->surface_bpp,
  							  sizes->surface_depth);
@@ -83,9 +101,22 @@ diff -ruN a/jmgpu_clause.c b/jmgpu_clause.c
  	info = drm_fb_helper_alloc_info(fb_helper);
  #else
  	info = drm_fb_helper_alloc_fbi(fb_helper);
+diff -ruN a/jmgpu_clause.h b/jmgpu_clause.h
+--- a/jmgpu_clause.h	2026-09-08 13:59:47.000000000 +0800
++++ b/jmgpu_clause.h	2026-12-05 17:17:29.254175662 +0800
+@@ -23,6 +23,9 @@
+ 
+ int j9_handle_assignably(struct drm_device *dev, unsigned int preferred_bpp);
+ 
++s32 j9_handle__commandery(struct drm_fb_helper *helper,
++				 struct drm_fb_helper_surface_size *sizes);
++
+ void j9_handle_fiducially(struct drm_device *dev);
+ #endif
+ 
 diff -ruN a/jmgpu_concurrent.c b/jmgpu_concurrent.c
 --- a/jmgpu_concurrent.c	2026-09-08 13:59:47.000000000 +0800
-+++ b/jmgpu_concurrent.c	2026-11-30 18:17:28.779400464 +0800
++++ b/jmgpu_concurrent.c	2026-12-05 17:17:18.343573262 +0800
 @@ -25,6 +25,7 @@
  #include <drm/drm_vblank.h>
  #endif
@@ -141,7 +172,7 @@ diff -ruN a/jmgpu_concurrent.c b/jmgpu_concurrent.c
  void j9_handle_j_rhymesters(struct drm_device *dev)
 diff -ruN a/jmgpu_evaluate.h b/jmgpu_evaluate.h
 --- a/jmgpu_evaluate.h	2026-09-08 13:59:47.000000000 +0800
-+++ b/jmgpu_evaluate.h	2026-11-30 18:09:39.554805764 +0800
++++ b/jmgpu_evaluate.h	2026-12-05 17:17:18.343633061 +0800
 @@ -173,7 +173,12 @@
  
  static inline int j9_handle__amidstream(j9_trichonotid *fence)
@@ -157,7 +188,7 @@ diff -ruN a/jmgpu_evaluate.h b/jmgpu_evaluate.h
  #ifndef NEOKYLIN50
 diff -ruN a/jmgpu_garbage.c b/jmgpu_garbage.c
 --- a/jmgpu_garbage.c	2026-09-08 13:59:47.000000000 +0800
-+++ b/jmgpu_garbage.c	2026-11-30 18:17:28.779341045 +0800
++++ b/jmgpu_garbage.c	2026-12-05 17:24:28.299781000 +0800
 @@ -23,6 +23,7 @@
  #if KERNEL_VERSION(5, 5, 0) <= LINUX_VERSION_CODE
  #include <drm/drm_drv.h>
@@ -166,7 +197,7 @@ diff -ruN a/jmgpu_garbage.c b/jmgpu_garbage.c
  #include <drm/drm_ioctl.h>
  #else
  #include <drm/drmP.h>
-@@ -32,8 +33,12 @@
+@@ -32,12 +33,17 @@
  #endif
  #include <drm/drm_gem.h>
  #if KERNEL_VERSION(6, 2, 0) <= LINUX_VERSION_CODE
@@ -179,7 +210,12 @@ diff -ruN a/jmgpu_garbage.c b/jmgpu_garbage.c
  #include <linux/dma-buf.h>
  #include "jmgpu_through.h"
  #include "jmgpu_garbage.h"
-@@ -1453,7 +1458,11 @@
+ #include "jmgpu_standard.h"
++#include "jmgpu_clause.h"
+ #include "jmgpu_detect.h"
+ #include "jmgpu_warehouse.h"
+ #include "jmgpu_invoke.h"
+@@ -1453,8 +1459,15 @@
  #endif
  	.poll = drm_poll,
  	.read = drm_read,
@@ -189,9 +225,23 @@ diff -ruN a/jmgpu_garbage.c b/jmgpu_garbage.c
  	.llseek = no_llseek,
 +#endif
  	.mmap = j9_diluvianism,
++#if LINUX_VERSION_CODE >= KERNEL_VERSION(6, 13, 0)
++	.fop_flags = FOP_UNSIGNED_OFFSET,
++#endif
  };
  
-@@ -1542,7 +1551,9 @@
+ #if KERNEL_VERSION(4, 14, 0) > LINUX_VERSION_CODE
+@@ -1498,6 +1511,9 @@
+ #endif
+ 
+ struct drm_driver jmgpu_drm_driver = {
++#if LINUX_VERSION_CODE >= KERNEL_VERSION(6, 15, 0)
++	.fbdev_probe = j9_handle__commandery,
++#endif
+ #if KERNEL_VERSION(5, 4, 0) <= LINUX_VERSION_CODE
+ 	.driver_features =
+ 	    DRIVER_GEM | DRIVER_RENDER | DRIVER_MODESET | DRIVER_ATOMIC,
+@@ -1542,7 +1558,9 @@
  	.fops = &jmgpu_drm_fops,
  	.name = "jmgpu",
  	.desc = "jmgpu DRM",
@@ -201,7 +251,7 @@ diff -ruN a/jmgpu_garbage.c b/jmgpu_garbage.c
  	.major = 1,
  	.minor = 0,
  };
-@@ -1613,9 +1624,13 @@
+@@ -1613,9 +1631,13 @@
  #if LINUX_VERSION_CODE >= KERNEL_VERSION(5, 14, 0)
  int jmgpu_remove_conflicting_fb(struct pci_dev *pdev)
  {
@@ -217,7 +267,7 @@ diff -ruN a/jmgpu_garbage.c b/jmgpu_garbage.c
  
 diff -ruN a/jmgpu_implicit.c b/jmgpu_implicit.c
 --- a/jmgpu_implicit.c	2026-09-08 13:59:47.000000000 +0800
-+++ b/jmgpu_implicit.c	2026-11-30 18:50:23.808098897 +0800
++++ b/jmgpu_implicit.c	2026-12-05 17:17:18.343834248 +0800
 @@ -296,7 +296,9 @@
  		return NULL;
  
@@ -230,7 +280,7 @@ diff -ruN a/jmgpu_implicit.c b/jmgpu_implicit.c
  	i2c_set_adapdata(&i2c->adapter, i2c);
 diff -ruN a/jmgpu_insert.c b/jmgpu_insert.c
 --- a/jmgpu_insert.c	2026-09-08 13:59:47.000000000 +0800
-+++ b/jmgpu_insert.c	2026-11-30 18:17:28.779257975 +0800
++++ b/jmgpu_insert.c	2026-12-05 17:17:18.343955806 +0800
 @@ -1574,7 +1574,13 @@
  
  		ret =
@@ -248,7 +298,7 @@ diff -ruN a/jmgpu_insert.c b/jmgpu_insert.c
  				   "[jmgpu] Failed to enable MSI!");
 diff -ruN a/jmgpu_license.c b/jmgpu_license.c
 --- a/jmgpu_license.c	2026-09-08 13:59:47.000000000 +0800
-+++ b/jmgpu_license.c	2026-11-30 18:09:39.554711884 +0800
++++ b/jmgpu_license.c	2026-12-05 17:17:18.344114483 +0800
 @@ -33,12 +33,20 @@
  #define J9_ACESODYNE    J9_FLIPPANTNESS
  MODULE_DESCRIPTION("JingjiaMicro Graphics Driver");
@@ -292,7 +342,7 @@ diff -ruN a/jmgpu_license.c b/jmgpu_license.c
  	.remove = __devexit_p(j9_undercarry),
 diff -ruN a/jmgpu_limited.c b/jmgpu_limited.c
 --- a/jmgpu_limited.c	2026-09-08 13:59:47.000000000 +0800
-+++ b/jmgpu_limited.c	2026-11-30 18:19:55.101046614 +0800
++++ b/jmgpu_limited.c	2026-12-05 17:17:18.344240761 +0800
 @@ -252,6 +252,13 @@
  	return 0;
  }
@@ -321,7 +371,7 @@ diff -ruN a/jmgpu_limited.c b/jmgpu_limited.c
  		   .owner = THIS_MODULE,
 diff -ruN a/jmgpu_nicely.c b/jmgpu_nicely.c
 --- a/jmgpu_nicely.c	2026-09-08 13:59:47.000000000 +0800
-+++ b/jmgpu_nicely.c	2026-11-30 18:48:53.611239787 +0800
++++ b/jmgpu_nicely.c	2026-12-05 17:17:18.344453418 +0800
 @@ -55,6 +55,19 @@
  #endif
  
@@ -370,7 +420,7 @@ diff -ruN a/jmgpu_nicely.c b/jmgpu_nicely.c
  	}
 diff -ruN a/jmgpu_package.c b/jmgpu_package.c
 --- a/jmgpu_package.c	2026-09-08 13:59:47.000000000 +0800
-+++ b/jmgpu_package.c	2026-11-30 18:23:16.588898031 +0800
++++ b/jmgpu_package.c	2026-12-05 17:17:18.344682834 +0800
 @@ -125,8 +125,13 @@
  
  static void jmgpu_vkms_vblank_timer_init(j9_raced *pl)
@@ -387,7 +437,7 @@ diff -ruN a/jmgpu_package.c b/jmgpu_package.c
  #endif
 diff -ruN a/jmgpu_parallel.c b/jmgpu_parallel.c
 --- a/jmgpu_parallel.c	2026-09-08 13:59:47.000000000 +0800
-+++ b/jmgpu_parallel.c	2026-11-30 18:45:24.929837914 +0800
++++ b/jmgpu_parallel.c	2026-12-05 17:17:18.344787012 +0800
 @@ -257,9 +257,13 @@
  
  	bl_hw->ops->j9_lamellosity(bl_hw);
@@ -404,7 +454,7 @@ diff -ruN a/jmgpu_parallel.c b/jmgpu_parallel.c
  	}
 diff -ruN a/jmgpu_printer.c b/jmgpu_printer.c
 --- a/jmgpu_printer.c	2026-09-08 13:59:47.000000000 +0800
-+++ b/jmgpu_printer.c	2026-11-30 18:22:12.959775355 +0800
++++ b/jmgpu_printer.c	2026-12-05 17:17:18.344874111 +0800
 @@ -1094,8 +1094,13 @@
  	}
  
@@ -421,7 +471,7 @@ diff -ruN a/jmgpu_printer.c b/jmgpu_printer.c
  #endif
 diff -ruN a/jmgpu_search.c b/jmgpu_search.c
 --- a/jmgpu_search.c	2026-09-08 13:59:47.000000000 +0800
-+++ b/jmgpu_search.c	2026-11-30 18:50:23.808153617 +0800
++++ b/jmgpu_search.c	2026-12-05 17:17:18.344969360 +0800
 @@ -246,7 +246,12 @@
  
  static enum drm_mode_status j9_handle_toiletries(struct drm_connector
@@ -438,7 +488,7 @@ diff -ruN a/jmgpu_search.c b/jmgpu_search.c
  	jmtUINT64 vram_size = dvo->platform->params.vram_size;
 diff -ruN a/jmgpu_setlayout.c b/jmgpu_setlayout.c
 --- a/jmgpu_setlayout.c	2026-09-08 13:59:47.000000000 +0800
-+++ b/jmgpu_setlayout.c	2026-11-30 18:15:02.175972717 +0800
++++ b/jmgpu_setlayout.c	2026-12-05 17:17:18.345041618 +0800
 @@ -23,6 +23,7 @@
  #include <linux/pagemap.h>
  #include <linux/seq_file.h>
@@ -461,8 +511,8 @@ diff -ruN a/jmgpu_setlayout.c b/jmgpu_setlayout.c
  
 diff -ruN a/jmgpu_source.c b/jmgpu_source.c
 --- a/jmgpu_source.c	2026-09-08 13:59:47.000000000 +0800
-+++ b/jmgpu_source.c	2026-11-30 18:40:42.666199011 +0800
-@@ -1244,9 +1244,14 @@
++++ b/jmgpu_source.c	2026-12-05 17:17:18.345126437 +0800
+@@ -1144,9 +1144,14 @@
  		spin_lock_init(&port->lock);
  		mutex_init(&port->mutex);
  
@@ -479,7 +529,7 @@ diff -ruN a/jmgpu_source.c b/jmgpu_source.c
  		port->cfg.clock = 0;
 diff -ruN a/jmgpu_subsets.c b/jmgpu_subsets.c
 --- a/jmgpu_subsets.c	2026-09-08 13:59:47.000000000 +0800
-+++ b/jmgpu_subsets.c	2026-11-30 18:21:03.624487520 +0800
++++ b/jmgpu_subsets.c	2026-12-05 17:17:18.345305154 +0800
 @@ -198,7 +198,11 @@
  	if (!timeline)
  		return NULL;
@@ -494,7 +544,7 @@ diff -ruN a/jmgpu_subsets.c b/jmgpu_subsets.c
  	timeline->os = Os;
 diff -ruN a/jmgpu_symbol.c b/jmgpu_symbol.c
 --- a/jmgpu_symbol.c	2026-09-08 13:59:47.000000000 +0800
-+++ b/jmgpu_symbol.c	2026-11-30 18:21:03.624394660 +0800
++++ b/jmgpu_symbol.c	2026-12-05 17:17:18.345497541 +0800
 @@ -20,6 +20,11 @@
  
  
@@ -521,7 +571,7 @@ diff -ruN a/jmgpu_symbol.c b/jmgpu_symbol.c
  	}
 diff -ruN a/jmgpu_through.h b/jmgpu_through.h
 --- a/jmgpu_through.h	2026-09-08 13:59:47.000000000 +0800
-+++ b/jmgpu_through.h	2026-11-30 18:21:03.624276841 +0800
++++ b/jmgpu_through.h	2026-12-05 17:17:18.345733717 +0800
 @@ -27,6 +27,11 @@
  #include <linux/module.h>
  #include <linux/fs.h>
@@ -545,7 +595,7 @@ diff -ruN a/jmgpu_through.h b/jmgpu_through.h
  {
 diff -ruN a/Makefile b/Makefile
 --- a/Makefile	2026-09-08 13:59:47.000000000 +0800
-+++ b/Makefile	2026-11-30 18:17:28.779445194 +0800
++++ b/Makefile	2026-12-05 17:17:18.345803126 +0800
 @@ -318,6 +318,18 @@
  EXTRA_CFLAGS += -DENABLE_CMD_MMU
  endif

@@ -1,0 +1,3 @@
+# 景嘉微 EGL 库在 Qt6 Wayland 后端下崩溃，强制 gxdm 使用 X11 后端。
+# 放在 /etc/gxdm.conf.d/ drop-in 目录，避免覆盖用户已有的 /etc/gxdm.conf。
+debian/99-mwv207-x11.conf etc/gxdm.conf.d/
