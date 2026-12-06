@@ -26,8 +26,7 @@ esac
 WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT HUP INT TERM
 
-# 厂商站点证书链不完整，使用 --no-check-certificate 下载。
-wget -q -O "$WORK/pkg.zip" "$URL"
+wget -O "$WORK/pkg.zip" "$URL"
 
 unzip -oq "$WORK/pkg.zip" -d "$WORK/unzipped"
 DEB="$(find "$WORK/unzipped" -maxdepth 1 -type f -name '*.deb' | head -n 1)"
