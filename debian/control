@@ -2,7 +2,7 @@ Source: glj207
 Section: x11
 Priority: extra
 Maintainer: shanjinkui <shanjinkui1308@jjgpu.com>
-Build-Depends: debhelper (>= 10)
+Build-Depends: debhelper (>= 10), wget, unzip
 Standards-Version: 4.5.0
 Homepage: http://www.jingjia.com
 

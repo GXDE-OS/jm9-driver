@@ -1,3 +1,9 @@
+glj207 (1.8.3-1) UNRELEASED; urgency=medium
+
+  * Non-maintainer upload.
+
+ -- gfdgd_xi <3025613752@qq.com>  Sun, 06 Dec 2026 10:09:25 +0800
+
 glj207 (1.8.3-0kylin1) stable; urgency=medium
 
   * 改为构建时自动下载厂商上游驱动包，不再随仓库分发驱动文件
