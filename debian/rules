@@ -9,6 +9,7 @@ UPSTREAM_SCRIPT := debian/get-upstream.sh
 UPSTREAM_DIR := debian/upstream-$(DEB_HOST_ARCH)
 DKMS_SRC := mwv207-1.8.3-0kylin1
 KCOMPAT_PATCH := patch/jm9-kernel-compat.patch
+GAMMA_LUT_PATCH := patch/jm9-display-gamma-lut.patch
 
 %:
 	dh $@
@@ -27,6 +28,8 @@ override_dh_auto_install:
 	rm -rf debian/$(PKG)/usr/share/doc/$(PKG)
 	# 在打包副本上应用内核兼容性补丁。
 	patch -p1 --forward --directory=debian/$(PKG)/usr/src/$(DKMS_SRC) < $(KCOMPAT_PATCH)
+	# 修正 gamma LUT 大小（768 -> 256），避免 X 下发的 768 项 LUT 被截断导致画面发暗。
+	patch -p1 --forward --directory=debian/$(PKG)/usr/src/$(DKMS_SRC) < $(GAMMA_LUT_PATCH)
 
 # 清理下载的上游文件。
 override_dh_clean:

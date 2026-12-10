@@ -1,0 +1,33 @@
+--- a/jmgpu_package.c
++++ b/jmgpu_package.c
+@@ -472,6 +472,15 @@
+ 
+ 	DRM_DEBUG_DRIVER("%s atomic check", crtc->name);
+ 
++	/*
++	 * This driver only implements a 256-entry 8-bit gamma LUT (see
++	 * j9_handle__autoclasis()).  With a 768-entry GAMMA_LUT only the
++	 * first 256 entries are written to hardware, which makes the whole
++	 * screen about 3x darker.  Reject anything else.
++	 */
++	if (state->gamma_lut && drm_color_lut_size(state->gamma_lut) != 256)
++		return -EINVAL;
++
+ 	drm_for_each_encoder_mask(encoder, crtc->dev, crtc->state->encoder_mask) {
+ 		if (!drm_encoder_crtc_ok(encoder, crtc)) {
+ 			DRM_ERROR("%s should not bind current %s!",
+@@ -1252,7 +1261,13 @@
+ 	drm_crtc_helper_add(&jcrtc->base, &jmgpu_crtc_helper_funcs);
+ 
+ 
+-	drm_crtc_enable_color_mgmt(&jcrtc->base, 768, true, 768);
++	/*
++	 * Only advertise the 256-entry gamma LUT we really support.
++	 * Declaring 768 entries makes X/compositors program a 768-entry
++	 * GAMMA_LUT that this driver truncates to 256 entries, dimming the
++	 * output to roughly one third.  degamma/CTM are not implemented.
++	 */
++	drm_crtc_enable_color_mgmt(&jcrtc->base, 0, false, 256);
+ 	ret = drm_mode_crtc_set_gamma_size(&jcrtc->base, 256);
+ 	if (ret)
+ 		goto fail;
